@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="پروژه دیجیتال علمی: هوش هیجانی در طیف‌های شخصیتی — نویسنده: مدثر آسکانی — Designed & Developed by Modasser Askani">
+<meta name="author" content="Modasser Askani">
+<title>هوش هیجانی در طیف‌های شخصیتی | Modasser Askani</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1) TOKENS
+   ============================================================ */
+:root{
+  --ink:#0c241c;
+  --ink-2:#1d3a30;
+  --muted:#5a7469;
+  --forest:#0a3d2f;
+  --forest-2:#062b21;
+  --emerald:#0d6b52;
+  --emerald-2:#128a6a;
+  --sage:#9dbfae;
+  --sage-2:#c2dcd0;
+  --mint:#e6f2ec;
+  --mint-2:#f2f9f5;
+  --off:#fbfdfc;
+  --white:#ffffff;
+  --line:rgba(10,61,47,.12);
+  --line-2:rgba(10,61,47,.20);
+  --shadow-sm:0 4px 14px rgba(10,61,47,.06);
+  --shadow:0 14px 40px rgba(10,61,47,.10);
+  --shadow-lg:0 26px 70px rgba(10,61,47,.16);
+  --radius:18px;
+  --radius-sm:12px;
+  --header-h:64px;
+  --font:'Vazirmatn', Tahoma, Arial, sans-serif;
+}
+
+/* ============================================================
+   2) RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  font-size:16px;
+  scroll-behavior:smooth;
+  scrollbar-gutter:stable;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:1rem;
+  line-height:1.9;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 85% -10%, #eef8f3 0%, transparent 60%),
+    radial-gradient(700px 420px at 5% 5%, #f4fbf8 0%, transparent 55%),
+    linear-gradient(180deg, var(--off) 0%, #ffffff 45%, var(--off) 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--emerald);text-decoration:none}
+a:hover{color:var(--forest)}
+button,input{font:inherit}
+button{cursor:pointer}
+::selection{background:rgba(13,107,82,.18);color:var(--forest)}
+:focus-visible{outline:3px solid rgba(18,138,106,.35);outline-offset:2px;border-radius:6px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip-link{
+  position:fixed;top:-70px;inset-inline-start:16px;z-index:400;
+  background:var(--forest);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;
+  font-size:.82rem;transition:top .2s ease;
+}
+.skip-link:focus{top:0}
+
+/* ============================================================
+   3) HEADER  (sticky, fixed height → no layout shift)
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  height:var(--header-h);
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px) saturate(1.15);
+  -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1240px;margin:0 auto;height:100%;
+  padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;min-width:0;
+  color:var(--forest);
+}
+.brand-mark{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--forest),var(--emerald-2));
+  color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.06em;
+  box-shadow:0 6px 16px rgba(10,61,47,.22);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.brand-text strong{
+  font-size:.86rem;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-text span{
+  font-size:.68rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.toolbar{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tbtn{
+  border:1px solid var(--line-2);
+  background:rgba(255,255,255,.7);
+  color:var(--forest);
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:.74rem;font-weight:600;line-height:1.2;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+  white-space:nowrap;
+}
+.tbtn:hover{
+  background:var(--mint);
+  border-color:rgba(13,107,82,.36);
+  transform:translateY(-1px);
+  box-shadow:0 6px 14px rgba(10,61,47,.08);
+}
+.tbtn[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--forest),var(--emerald-2));
+  color:#fff;border-color:transparent;
+}
+
+/* progress bar inside header (absolute → no reflow) */
+.progress-track{
+  position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:transparent;overflow:hidden;
+}
+#progressBar{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--forest),var(--emerald-2),var(--sage));
+  transition:width .12s linear;
+}
+
+/* ============================================================
+   4) SHELL / GRID  (stable columns)
+   ============================================================ */
+.shell{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 22px 90px;
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  gap:52px;
+  align-items:start;
+}
+
+/* ============================================================
+   5) TOC SIDEBAR (sticky, stable, scrollable)
+   ============================================================ */
+.toc{
+  position:sticky;
+  top:calc(var(--header-h) + 22px);
+  max-height:calc(100vh - var(--header-h) - 46px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:18px 14px;
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;
+  scrollbar-color:var(--sage-2) transparent;
+}
+.toc::-webkit-scrollbar{width:5px}
+.toc::-webkit-scrollbar-thumb{background:var(--sage-2);border-radius:99px}
+.toc-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:12px;padding-bottom:12px;
+  border-bottom:1px dashed var(--line);
+}
+.toc-head h2{margin:0;font-size:.82rem;font-weight:800;color:var(--forest)}
+.toc-close{
+  display:none;
+  border:1px solid var(--line-2);background:#fff;color:var(--forest);
+  width:28px;height:28px;border-radius:9px;font-size:1rem;line-height:1;
+}
+.toc nav ol{list-style:none;margin:0;padding:0}
+.toc nav > ol > li{margin:1px 0}
+.toc nav a{
+  display:block;
+  padding:7px 11px;
+  border-radius:9px;
+  font-size:.78rem;line-height:1.6;
+  color:var(--muted);
+  border-inline-start:2px solid transparent;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.toc nav a:hover{background:var(--mint);color:var(--forest)}
+.toc nav a.active{
+  background:linear-gradient(90deg,rgba(230,242,236,.9),rgba(255,255,255,0));
+  color:var(--forest);font-weight:700;
+  border-inline-start-color:var(--emerald);
+}
+.toc nav ol ol{padding-inline-start:10px;margin:2px 0 4px}
+.toc nav ol ol a{font-size:.73rem;padding:5px 10px}
+.toc-tools{
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+  display:grid;gap:7px;
+}
+.toc-tools .tbtn{width:100%;text-align:center;padding:8px 10px;font-size:.72rem}
+
+.toc-overlay{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(6,43,33,.42);
+  backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;
+  transition:opacity .25s ease,visibility .25s ease;
+}
+.toc-overlay.show{opacity:1;visibility:visible}
+
+/* ============================================================
+   6) ARTICLE
+   ============================================================ */
+.article{max-width:760px;min-width:0}
+
+.section{
+  scroll-margin-top:calc(var(--header-h) + 24px);
+  padding:44px 0;
+  border-bottom:1px solid rgba(10,61,47,.07);
+}
+.section:last-child{border-bottom:0}
+.section:first-of-type{padding-top:24px}
+
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;font-weight:800;
+  letter-spacing:.04em;color:var(--emerald);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.kicker::before{
+  content:"";width:16px;height:2px;border-radius:2px;
+  background:var(--emerald);display:inline-block;
+}
+h2{
+  margin:0 0 16px;
+  font-size:clamp(1.35rem,2.2vw,1.75rem);
+  font-weight:800;line-height:1.5;
+  letter-spacing:-.01em;color:var(--forest);
+}
+h3{
+  margin:28px 0 10px;
+  font-size:1.06rem;font-weight:700;line-height:1.6;
+  color:var(--forest);
+}
+p{margin:0 0 14px;color:var(--ink-2)}
+.lead{font-size:1.02rem;line-height:2.05;color:var(--ink)}
+
+.note{
+  margin:18px 0;
+  padding:13px 16px;
+  background:var(--mint-2);
+  border:1px dashed var(--line-2);
+  border-radius:var(--radius-sm);
+  font-size:.8rem;line-height:1.9;color:var(--muted);
+}
+
+blockquote{
+  margin:20px 0;padding:16px 20px;
+  background:linear-gradient(135deg,var(--mint),rgba(255,255,255,.4));
+  border-inline-start:3px solid var(--emerald);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  color:var(--forest);font-weight:600;font-size:.94rem;
+}
+
+/* ============================================================
+   7) CARDS / GRID
+   ============================================================ */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:14px;
+  margin:18px 0;
+}
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+  border-color:rgba(13,107,82,.24);
+}
+.card h3,.card h4{margin:0 0 8px;font-size:.94rem;color:var(--forest)}
+.card p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.9}
+.card .idx{
+  display:inline-grid;place-items:center;
+  width:30px;height:30px;border-radius:9px;
+  background:var(--mint);border:1px solid var(--line);
+  color:var(--emerald);font-weight:800;font-size:.72rem;
+  margin-bottom:10px;
+}
+.term-btn{
+  margin-top:12px;
+  border:1px solid var(--line-2);background:var(--mint-2);
+  color:var(--forest);border-radius:999px;
+  padding:5px 11px;font-size:.7rem;font-weight:700;
+  transition:background .18s ease;
+}
+.term-btn:hover{background:var(--mint)}
+
+/* ============================================================
+   8) CONCEPT FORMULA
+   ============================================================ */
+.formula-card{
+  margin:20px 0 10px;
+  padding:22px 24px;
+  border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--forest) 0%,#0b4e3d 55%,var(--emerald) 100%);
+  color:#fff;
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.formula-card::after{
+  content:"";position:absolute;inset:-60% -20% auto auto;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,220,208,.22),transparent 65%);
+  pointer-events:none;
+}
+.formula-label{
+  font-size:.68rem;font-weight:700;
+  color:rgba(255,255,255,.65);
+  margin-bottom:8px;
+}
+.formula{
+  font-size:clamp(.92rem,1.7vw,1.08rem);
+  font-weight:700;line-height:1.9;
+  color:#fff;position:relative;z-index:1;
+}
+.formula .sym{color:#a9d7c4;font-weight:800}
+.copy-btn{
+  margin-top:14px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);
+  color:#fff;border-radius:999px;
+  padding:7px 14px;font-size:.72rem;font-weight:700;
+  transition:background .18s ease;
+  position:relative;z-index:1;
+}
+.copy-btn:hover{background:rgba(255,255,255,.2)}
+
+/* ============================================================
+   9) FIGURES
+   ============================================================ */
+figure{margin:22px 0}
+.fig-box{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow-sm);
+}
+.fig-svg{
+  width:100%;height:auto;
+  border-radius:var(--radius-sm);
+  background:var(--mint-2);
+}
+figcaption{
+  margin-top:10px;
+  font-size:.76rem;color:var(--muted);
+  text-align:center;line-height:1.8;
+}
+.legend{
+  list-style:none;margin:14px 0 0;padding:0;
+  display:grid;gap:8px;
+}
+.legend li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:.8rem;line-height:1.8;color:var(--muted);
+}
+.legend strong{color:var(--forest)}
+.dot{
+  flex:0 0 auto;width:11px;height:11px;border-radius:50%;
+  margin-top:8px;border:2px solid #fff;
+  box-shadow:0 0 0 1px var(--line-2);
+}
+.dot.pfc{background:var(--forest)}
+.dot.limbic{background:var(--sage)}
+.dot.spine{background:var(--emerald-2)}
+
+.portrait{
+  display:flex;align-items:center;gap:16px;
+  max-width:430px;margin-inline:auto;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow-sm);
+}
+.portrait-svg{
+  flex:0 0 auto;width:84px;height:84px;border-radius:50%;
+  box-shadow:0 8px 20px rgba(10,61,47,.16);
+}
+.portrait figcaption{
+  text-align:right;margin:0;
+  display:flex;flex-direction:column;gap:2px;
+}
+.portrait figcaption strong{font-size:.9rem;color:var(--forest)}
+.portrait figcaption span{font-size:.72rem;color:var(--muted)}
+
+/* ============================================================
+   10) TABLE
+   ============================================================ */
+.table-wrap{
+  margin:18px 0;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:#fff;
+  box-shadow:var(--shadow-sm);
+}
+table{
+  width:100%;min-width:560px;
+  border-collapse:collapse;
+}
+th,td{
+  padding:13px 16px;
+  text-align:right;
+  border-bottom:1px solid var(--line);
+  font-size:.82rem;line-height:1.8;
+  vertical-align:top;
+}
+th{
+  background:var(--mint);
+  color:var(--forest);font-weight:800;
+  font-size:.78rem;
+}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--forest);white-space:nowrap}
+
+/* ============================================================
+   11) DETAILS
+   ============================================================ */
+details.long{
+  margin:18px 0;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+details.long summary{
+  list-style:none;
+  cursor:pointer;
+  padding:15px 18px;
+  font-weight:800;font-size:.9rem;
+  color:var(--forest);
+  display:flex;align-items:center;gap:10px;
+  transition:background .18s ease;
+}
+details.long summary:hover{background:var(--mint-2)}
+details.long summary::-webkit-details-marker{display:none}
+details.long summary::before{
+  content:"+";
+  flex:0 0 auto;
+  width:24px;height:24px;border-radius:8px;
+  display:grid;place-items:center;
+  background:var(--mint);border:1px solid var(--line);
+  color:var(--emerald);font-weight:800;font-size:.9rem;line-height:1;
+}
+details.long[open] summary::before{content:"−"}
+details.long[open] summary{border-bottom:1px dashed var(--line)}
+.details-body{padding:16px 18px 18px}
+
+/* ============================================================
+   12) RANKING
+   ============================================================ */
+.ranking{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.rank{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) auto;
+  gap:12px;align-items:center;
+  padding:13px 15px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+.rank:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.rank-num{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--mint);border:1px solid var(--line);
+  color:var(--forest);font-weight:800;font-size:.82rem;
+}
+.rank strong{display:block;font-size:.88rem;color:var(--forest)}
+.rank span{display:block;font-size:.74rem;color:var(--muted);line-height:1.7}
+.rank-badge{
+  font-size:.68rem;font-weight:800;
+  color:var(--emerald);
+  background:var(--mint);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 10px;
+  white-space:nowrap;
+}
+.rank.top{
+  border-color:rgba(13,107,82,.28);
+  background:linear-gradient(135deg,#fff,var(--mint-2));
+}
+
+/* ============================================================
+   13) SOURCES
+   ============================================================ */
+.sources{list-style:none;margin:14px 0;padding:0;display:grid;gap:9px}
+.sources li{
+  padding:13px 16px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  font-size:.83rem;line-height:1.85;color:var(--muted);
+  box-shadow:var(--shadow-sm);
+}
+.sources strong{color:var(--forest)}
+
+/* ============================================================
+   14) IDENTITY
+   ============================================================ */
+.identity{
+  margin-top:8px;
+  padding:32px;
+  border-radius:24px;
+  background:linear-gradient(135deg,var(--forest) 0%,#0a4a3a 55%,var(--emerald) 100%);
+  color:#fff;
+  box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;
+}
+.identity::after{
+  content:"";position:absolute;inset:-50% -10% auto auto;
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,220,208,.22),transparent 65%);
+  pointer-events:none;
+}
+.identity-mark{
+  width:52px;height:52px;border-radius:15px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  font-weight:800;letter-spacing:.06em;font-size:.86rem;
+  margin-bottom:16px;
+}
+.identity h2{color:#fff;margin:0 0 10px;font-size:1.3rem}
+.identity p{color:rgba(255,255,255,.82);font-size:.86rem;margin:0 0 10px;position:relative;z-index:1}
+.identity strong{color:#fff}
+.identity-sign{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:12px;padding:9px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  font-size:.76rem;color:#fff;
+}
+
+/* ============================================================
+   15) FOOTER
+   ============================================================ */
+.site-footer{
+  background:var(--forest-2);
+  color:rgba(255,255,255,.68);
+  padding:28px 22px;
+  text-align:center;
+  font-size:.78rem;line-height:1.9;
+}
+.site-footer strong{color:#fff}
+.site-footer p{margin:0;color:inherit}
+
+/* ============================================================
+   16) FLOATING
+   ============================================================ */
+.fab{
+  position:fixed;bottom:20px;z-index:90;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.16);
+  background:var(--forest);
+  color:#fff;
+  box-shadow:0 14px 30px rgba(10,61,47,.28);
+  transition:transform .2s ease,opacity .2s ease;
+  font-weight:800;
+}
+.fab:hover{transform:translateY(-2px)}
+.fab-top{inset-inline-end:20px;width:44px;height:44px;border-radius:50%;font-size:1rem}
+.fab-exit{
+  inset-inline-start:20px;
+  padding:0 16px;height:44px;border-radius:999px;
+  font-size:.74rem;
+}
+
+/* ============================================================
+   17) MODAL
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:300;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+  background:rgba(6,43,33,.46);
+  backdrop-filter:blur(6px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:min(680px,100%);
+  max-height:86vh;overflow-y:auto;
+  background:#fff;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 30px 80px rgba(6,43,33,.34);
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:14px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+.modal-head h2{margin:0;font-size:1.05rem;color:var(--forest)}
+.modal-close{
+  width:32px;height:32px;border-radius:10px;
+  border:1px solid var(--line-2);background:#fff;
+  color:var(--forest);font-size:1.1rem;line-height:1;
+}
+.modal-close:hover{background:var(--mint)}
+.modal-body{font-size:.86rem;line-height:1.95;color:var(--muted)}
+.modal-body p{margin:0 0 12px}
+.modal-body strong{color:var(--forest)}
+
+#searchInput{
+  width:100%;
+  padding:12px 15px;
+  border:1px solid var(--line-2);
+  border-radius:12px;
+  background:var(--mint-2);
+  color:var(--ink);font-size:.88rem;
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+#searchInput:focus{
+  border-color:var(--emerald);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(13,107,82,.12);
+}
+.search-results{
+  margin-top:12px;
+  display:grid;gap:8px;
+  max-height:44vh;overflow-y:auto;
+}
+.search-result{
+  width:100%;text-align:right;
+  border:1px solid var(--line);
+  background:#fff;border-radius:12px;
+  padding:11px 13px;
+  transition:background .18s ease,border-color .18s ease;
+}
+.search-result:hover{background:var(--mint);border-color:var(--line-2)}
+.search-result strong{display:block;font-size:.82rem;color:var(--forest);margin-bottom:3px}
+.search-result span{display:block;font-size:.74rem;line-height:1.8;color:var(--muted)}
+.search-empty{font-size:.8rem;color:var(--muted);padding:10px 4px}
+
+/* ============================================================
+   18) TOAST
+   ============================================================ */
+#toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translate(-50%,16px);
+  background:var(--forest);color:#fff;
+  padding:9px 18px;border-radius:999px;
+  font-size:.76rem;font-weight:600;
+  box-shadow:0 18px 40px rgba(10,61,47,.3);
+  opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+  z-index:400;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   19) REVEAL  (opacity + transform only → no reflow)
+   ============================================================ */
+.js .reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.js .reveal.is-visible{opacity:1;transform:none}
+
+@keyframes flashRing{
+  0%,100%{box-shadow:none}
+  30%{box-shadow:0 0 0 4px rgba(13,107,82,.16)}
+}
+.flash{animation:flashRing 1.4s ease}
+
+/* ============================================================
+   20) FOCUS MODE
+   ============================================================ */
+body.focus-mode .site-header,
+body.focus-mode .toc,
+body.focus-mode .toc-overlay{display:none !important}
+body.focus-mode .shell{
+  display:block;
+  max-width:860px;
+  padding-top:34px;
+}
+body.focus-mode .article{max-width:760px;margin-inline:auto}
+body.focus-mode{background:#fff}
+body.focus-mode .section{padding:40px 0}
+
+/* ============================================================
+   21) RESPONSIVE
+   ============================================================ */
+@media (max-width:1080px){
+  .shell{grid-template-columns:220px minmax(0,1fr);gap:36px}
+}
+
+@media (max-width:1023px){
+  .shell{display:block;padding:0 18px 70px}
+  .toc{
+    position:fixed;
+    top:0;
+    right:-370px;
+    width:min(330px,86vw);
+    height:100vh;
+    height:100dvh;
+    max-height:none;
+    z-index:200;
+    border-radius:0;
+    border:0;
+    padding:20px 16px 40px;
+    background:#fff;
+    box-shadow:-20px 0 60px rgba(6,43,33,.18);
+    transition:right .32s cubic-bezier(.2,.8,.2,1);
+    overflow-y:auto;
+  }
+  .toc.open{right:0}
+  .toc-close{display:grid}
+  .toc-overlay{display:block}
+  .article{max-width:none}
+  body.focus-mode .shell{padding:24px 18px 60px}
+}
+
+@media (max-width:720px){
+  :root{--header-h:58px}
+  .header-inner{padding:0 14px;gap:10px}
+  .brand-mark{width:34px;height:34px;border-radius:10px;font-size:.66rem}
+  .brand-text span{display:none}
+  .brand-text strong{font-size:.78rem}
+  .toolbar{gap:5px}
+  .tbtn{padding:6px 9px;font-size:.68rem}
+  .tbtn[data-hide-sm]{display:none}
+  .section{padding:32px 0}
+  .identity{padding:24px 18px;border-radius:20px}
+  .rank{grid-template-columns:36px minmax(0,1fr);row-gap:6px}
+  .rank-badge{grid-column:2;justify-self:start}
+  .portrait{flex-direction:column;text-align:center}
+  .portrait figcaption{text-align:center}
+  .modal{padding:12px}
+  .modal-card{padding:18px;border-radius:16px}
+  .fab-top{inset-inline-end:14px;bottom:14px;width:40px;height:40px}
+  .fab-exit{inset-inline-start:14px;bottom:14px;height:40px;font-size:.7rem}
+  .formula-card{padding:18px}
+}
+
+@media (max-width:420px){
+  .brand-text{display:none}
+  .tbtn{padding:6px 8px;font-size:.64rem}
+}
+
+/* ============================================================
+   22) REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ============================================================
+   23) PRINT
+   ============================================================ */
+@media print{
+  .site-header,.toc,.toc-overlay,.toolbar,.fab,.modal,#toast,
+  .copy-btn,.term-btn,.toc-tools,.identity-sign{display:none !important}
+  body{background:#fff;color:#000}
+  .shell{display:block;max-width:100%;padding:0}
+  .article{max-width:100%}
+  .section{page-break-inside:avoid;border-bottom:1px solid #ddd}
+  .reveal{opacity:1 !important;transform:none !important}
+  details.long > summary{display:none}
+  details.long{border:0;box-shadow:none;padding:0}
+  .card,.fig-box,.formula-card,.identity,.rank,.sources li{box-shadow:none}
+  a{color:#000;text-decoration:underline}
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="خانه: هوش هیجانی در طیف‌های شخصیتی">
+      <span class="brand-mark" aria-hidden="true">EI</span>
+      <span class="brand-text">
+        <strong>هوش هیجانی در طیف‌های شخصیتی</strong>
+        <span>پروژهٔ دیجیتال علمی • Modasser Askani</span>
+      </span>
+    </a>
+
+    <nav class="toolbar" aria-label="ابزارهای مطالعه">
+      <button class="tbtn" id="tocToggle" type="button" aria-label="نمایش فهرست مطالب">فهرست</button>
+      <button class="tbtn" id="searchOpen" type="button" aria-label="جستجو در مقاله">جستجو</button>
+      <button class="tbtn" id="fontMinus" type="button" aria-label="کاهش اندازهٔ فونت">A−</button>
+      <button class="tbtn" id="fontPlus" type="button" aria-label="افزایش اندازهٔ فونت">A+</button>
+      <button class="tbtn" id="focusToggle" type="button" aria-pressed="false" aria-label="حالت مطالعهٔ متمرکز">تمرکز</button>
+      <button class="tbtn" id="printBtn" type="button" aria-label="چاپ مقاله" data-hide-sm>چاپ</button>
+    </nav>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
+</header>
+
+<div class="toc-overlay" id="tocOverlay" aria-hidden="true"></div>
+
+<!-- ============================ SHELL ============================ -->
+<div class="shell" id="top">
+
+  <!-- ====================== TOC ====================== -->
+  <aside class="toc" id="toc" aria-label="فهرست مطالب">
+    <div class="toc-head">
+      <h2>فهرست مطالب</h2>
+      <button class="toc-close" id="tocClose" type="button" aria-label="بستن فهرست">×</button>
+    </div>
+
+    <nav aria-label="ناوبری بخش‌های مقاله">
+      <ol>
+        <li><a href="#intro">درآمد و چکیده</a></li>
+        <li><a href="#ei-def">هوش هیجانی چیست؟</a></li>
+        <li><a href="#brain-map">نقشهٔ مفهومی مغز</a></li>
+        <li><a href="#competencies">چهار شایستگی بنیادین</a></li>
+        <li><a href="#features">سه ویژگی بنیادین</a></li>
+        <li><a href="#warning">هشدار مفهومی</a></li>
+        <li>
+          <a href="#spectrum">طیف‌های شخصیتی</a>
+          <ol>
+            <li><a href="#charismatic">رهبر مجذوب</a></li>
+            <li><a href="#leader-vs-follower">رهبر جذاب یا مجذوب پیرو؟</a></li>
+            <li><a href="#followers">پیرو مجذوب یا پیرو جذاب؟</a></li>
+          </ol>
+        </li>
+        <li><a href="#conclusion">جمع‌بندی کلی</a></li>
+        <li><a href="#sources">منابع و مراجع</a></li>
+        <li><a href="#identity">Developer &amp; Project Identity</a></li>
+      </ol>
+    </nav>
+
+    <div class="toc-tools">
+      <button class="tbtn" id="toggleDetails" type="button">بستن بخش‌های طولانی</button>
+    </div>
+  </aside>
+
+  <!-- ====================== MAIN ====================== -->
+  <main id="main" class="article">
+
+    <!-- ---------- HERO ---------- -->
+    <section class="section" id="hero" aria-labelledby="heroTitle">
+      <span class="kicker">مقالهٔ علمی–پژوهشی</span>
+      <h2 id="heroTitle" style="font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.35;margin-bottom:14px">
+        هوش هیجانی<br>
+        <span style="background:linear-gradient(135deg,var(--emerald),var(--emerald-2) 55%,var(--sage));-webkit-background-clip:text;background-clip:text;color:transparent">
+          در طیف‌های شخصیتی
+        </span>
+      </h2>
+
+      <p class="lead">
+        از قشر پیشانی تا سیستم لیمبیک؛ از خودآگاهی تا رهبر مجذوب. بازنمایی کامل مقاله با نگاهی مفهومی به فلسفهٔ روابط و روان‌شناسی.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 20px;font-size:.8rem;color:var(--muted)">
+        <span>نویسنده: <strong style="color:var(--forest)">مدثر آسکانی</strong></span>
+        <span>با آموزه‌های استاد یاسر بامری</span>
+        <span>توسعه‌دهنده: <strong style="color:var(--forest)">Modasser Askani</strong></span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px">
+        <a href="#intro" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--forest),var(--emerald-2));color:#fff;font-size:.82rem;font-weight:700;box-shadow:0 12px 26px rgba(10,61,47,.22)">شروع مطالعه</a>
+        <button class="tbtn" id="heroTocBtn" type="button" style="padding:11px 20px;font-size:.82rem">فهرست مطالب</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px">
+        <span style="padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--muted)">هوش هیجانی</span>
+        <span style="padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--muted)">طیف‌های شخصیتی</span>
+        <span style="padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--muted)">فلسفهٔ روابط</span>
+        <span style="padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--muted)">روان‌شناسی</span>
+        <span style="padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.72rem;font-weight:600;color:var(--muted)">قشر پیشانی و لیمبیک</span>
+      </div>
+
+      <div class="fig-box reveal" style="margin-top:24px">
+        <svg class="fig-svg" viewBox="0 0 520 520" role="img" aria-label="بازنمایی مفهومی ارتباط قشر پیشانی و سیستم لیمبیک">
+          <defs>
+            <linearGradient id="hPfc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a3d2f"/>
+              <stop offset="100%" stop-color="#128a6a"/>
+            </linearGradient>
+            <linearGradient id="hLimbic" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9dbfae"/>
+              <stop offset="100%" stop-color="#c2dcd0"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="260" cy="260" r="228" fill="#f4faf7"/>
+          <circle cx="260" cy="260" r="228" fill="none" stroke="rgba(10,61,47,.08)" stroke-width="1"/>
+          <circle cx="260" cy="260" r="192" fill="none" stroke="rgba(10,61,47,.16)" stroke-width="9" stroke-dasharray="1 15" stroke-linecap="round"/>
+          <circle cx="260" cy="260" r="150" fill="none" stroke="rgba(10,61,47,.10)" stroke-width="1" stroke-dasharray="3 9"/>
+
+          <!-- Limbic -->
+          <circle cx="182" cy="306" r="68" fill="url(#hLimbic)"/>
+          <circle cx="182" cy="306" r="68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+          <text x="182" y="312" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#0a3d2f">LIMBIC</text>
+
+          <!-- PFC -->
+          <circle cx="350" cy="204" r="62" fill="url(#hPfc)"/>
+          <circle cx="350" cy="204" r="62" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <text x="350" y="210" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#fff">PFC</text>
+
+          <!-- Bridge -->
+          <path d="M298 237 Q272 254 243 271"
+                fill="none" stroke="#0d6b52" stroke-width="2.6"
+                stroke-dasharray="3 10" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="272" cy="253" r="5.5" fill="#fff" stroke="#0a3d2f" stroke-width="2"/>
+          <circle cx="246" cy="270" r="4" fill="#fff" stroke="#0a3d2f" stroke-width="2"/>
+
+          <!-- Nodes -->
+          <g fill="#0d6b52" opacity=".55">
+            <circle cx="130" cy="170" r="3.5"/>
+            <circle cx="176" cy="128" r="3"/>
+            <circle cx="250" cy="112" r="3.5"/>
+            <circle cx="330" cy="118" r="3"/>
+            <circle cx="412" cy="164" r="3.5"/>
+            <circle cx="436" cy="252" r="3"/>
+            <circle cx="404" cy="340" r="3.5"/>
+            <circle cx="318" cy="392" r="3"/>
+          </g>
+          <g stroke="rgba(13,107,82,.20)" stroke-width="1.2" fill="none">
+            <path d="M130 170 L176 128 L250 112 L330 118 L412 164"/>
+            <path d="M412 164 L436 252 L404 340 L318 392"/>
+            <path d="M130 170 L118 250 L150 330 L220 384"/>
+          </g>
+
+          <text x="260" y="474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#0a3d2f" opacity=".6">Emotional Intelligence • PFC ↔ Limbic</text>
+        </svg>
+        <figcaption>بازنمایی مفهومی از ارتباط دو سیستم: قشر منطقی پیشانی و سیستم لیمبیک</figcaption>
+      </div>
+
+      <p style="margin-top:18px;font-size:.74rem;color:var(--muted);padding-top:12px;border-top:1px dashed var(--line);display:inline-block">
+        Designed &amp; Developed by <strong style="color:var(--forest)">Modasser Askani</strong>
+      </p>
+    </section>
+
+    <!-- ---------- INTRO ---------- -->
+    <section class="section reveal" id="intro" data-section data-title="درآمد و چکیده">
+      <span class="kicker">درآمد</span>
+      <h2>درآمد و چکیدهٔ مقاله</h2>
+
+      <p class="lead">
+        یکی از موضوعات مهم در قسمت هوشی، مفهومی به نام هوش هیجانی یا معادل انگلیسی آن (emotional intelligence) است؛ اما خب اصلاً این هوش چیست و ارتباط آن با فلسفهٔ روابط و روان‌شناسی چیست؟ در این مقاله من به‌صورت عمیق به مفهوم هوش هیجانی استناد می‌کنم و ارتباط و اثر آن در طیف‌های شخصیتی را مورد بررسی قرار می‌دهم. نکتهٔ قابل توجه این است که من با مطالعهٔ کتاب هوش هیجانی از توماس برادبری در خصوص هوش هیجانی و با تفکر عمیق خود سعی بر این دارم تا ارتباط هوش هیجانی با طیف‌های شخصیتی را بیان کنم.
+      </p>
+
+      <p>
+        بنده نخست به مفهوم هوش هیجانی و یافته‌های خودم از ساینتیت عزیم تراویس برادبری را بیان خواهم کرد و پس از آن به ارتباط آن با طیف‌های شخصیتی استناد خواهم کرد. نکتهٔ اساسی این است که هوش هیجانی حتی از ضریب هوشی هم در زندگی بیشتر باعث موفقیت شما می‌شود و این اهمیت اساسی هوش هیجانی را بیان می‌کند. از منظر من هوش هیجانی یکی از مهم‌ترین مسائل عصر جدید است که باید به‌صورت عمیق مورد بررسی قرار گیرد.
+      </p>
+
+      <p>تراویس برادبری</p>
+
+      <figure class="portrait reveal">
+        <svg class="portrait-svg" viewBox="0 0 200 200" role="img" aria-label="بازنمایی گرافیکی از تصویر تراویس برادبری">
+          <defs>
+            <linearGradient id="pBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a3d2f"/>
+              <stop offset="100%" stop-color="#128a6a"/>
+            </linearGradient>
+            <linearGradient id="pShirt" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c2dcd0"/>
+              <stop offset="100%" stop-color="#9dbfae"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="98" fill="url(#pBg)"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+          <path d="M40 186 C48 144 72 128 100 128 C128 128 152 144 160 186" fill="url(#pShirt)"/>
+          <path d="M76 128 L100 150 L124 128" fill="none" stroke="rgba(10,61,47,.25)" stroke-width="2"/>
+          <circle cx="100" cy="82" r="34" fill="#f0d9c8"/>
+          <path d="M66 78 C66 50 80 38 100 38 C122 38 136 54 134 82 C130 68 118 60 100 60 C84 60 72 68 66 78Z" fill="#2c3a33"/>
+          <path d="M78 92 C84 98 92 100 100 100 C108 100 116 98 122 92" fill="none" stroke="rgba(10,61,47,.28)" stroke-width="2" stroke-linecap="round"/>
+          <text x="100" y="176" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#fff" opacity=".8">TB</text>
+        </svg>
+        <figcaption>
+          <strong>تراویس برادبری</strong>
+          <span>بازنمایی گرافیکی از تصویر مقاله</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ---------- EI DEFINITION ---------- -->
+    <section class="section reveal" id="ei-def" data-section data-title="هوش هیجانی چیست؟">
+      <span class="kicker">مفهوم‌شناسی</span>
+      <h2>هوش هیجانی چیست؟</h2>
+
+      <p>
+        پاسخ به این سؤال به‌صورت آکادمیک به این شکل است که به توانایی درک و شناخت احساسات خود و دیگران، هوش هیجانی گفته می‌شود. اینجا دقیقاً جایی است که مرزهای هوش جابه‌جا می‌شود. من از یک طرف این‌طور بیان می‌کنم که در ذهن انسان و مغز انسان دو سیستم وجود دارد: سیستم منطقی قشر پیشانی و سیستم احساسی لیمبیک. به ارتباط بین سیستم احساسی لیمبیک و قشر منطقی پیشانی، هوش هیجانی گفته می‌شود.
+      </p>
+
+      <div class="formula-card" id="conceptFormula">
+        <div class="formula-label">بازنمایی مفهومی از متن مقاله</div>
+        <div class="formula">
+          هوش هیجانی <span class="sym">∝</span> ارتباط مؤثر بین سیستم لیمبیک و قشر منطقی پیشانی
+        </div>
+        <button class="copy-btn" type="button" data-copy-target="#conceptFormula .formula">کپی رابطهٔ مفهومی</button>
+      </div>
+      <p class="note">
+        این یک رابطهٔ مفهومی برگرفته از جملهٔ «هر چه ارتباط بین این دو بیشتر باشد هوش هیجانی قوی‌تر است» است؛ مقاله فرمول کمّی ارائه نمی‌کند.
+      </p>
+
+      <p>
+        خب این صادق است که بگوییم هر چه ارتباط بین این دو بیشتر باشد هوش هیجانی قوی‌تر است؛ اما خب ما به نکات اساسی آن استناد می‌کنیم. نکتهٔ بعدی ما اندر باب هوش هیجانی دو نوع شایستگی داریم: شایستگی‌های فردی و اجتماعی.
+      </p>
+      <p>در شایستگی فردی دو مورد قابل ذکر است: خودآگاهی و خودمدیریتی.</p>
+      <p>در شایستگی‌های اجتماعی دو مورد دیگر قابل ذکر است: آگاهی اجتماعی و کنترل روابط.</p>
+    </section>
+
+    <!-- ---------- BRAIN MAP ---------- -->
+    <section class="section reveal" id="brain-map" data-section data-title="نقشهٔ مفهومی مغز">
+      <span class="kicker">نقشهٔ مغز</span>
+      <h2>نقشهٔ مفهومی مغز: قشر پیشانی، سیستم لیمبیک و نخاع</h2>
+
+      <p>
+        خب من در این مرحله به تعریف این مفاهیم استناد می‌کنم و ویژگی‌هایی که برای داشتن هوش هیجانی بالاست را ذکر می‌کنم و پس از آن به مفاهیم دیگری در طیف‌های شخصیتی در خصوص این موضوع استناد می‌کنم.
+      </p>
+
+      <figure class="fig-box reveal">
+        <svg class="fig-svg" viewBox="0 0 560 400" role="img" aria-label="نمودار مفهومی مغز: قشر منطقی پیشانی، سیستم لیمبیک و نخاع">
+          <defs>
+            <linearGradient id="bBrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e6f2ec"/>
+            </linearGradient>
+            <linearGradient id="bPfc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a3d2f"/>
+              <stop offset="100%" stop-color="#0d6b52"/>
+            </linearGradient>
+            <linearGradient id="bLimbic" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9dbfae"/>
+              <stop offset="100%" stop-color="#c2dcd0"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="560" height="400" fill="#f6fbf9"/>
+
+          <!-- subtle grid -->
+          <g stroke="rgba(10,61,47,.05)" stroke-width="1">
+            <path d="M0 80 H560 M0 160 H560 M0 240 H560 M0 320 H560"/>
+            <path d="M80 0 V400 M160 0 V400 M240 0 V400 M320 0 V400 M400 0 V400 M480 0 V400"/>
+          </g>
+
+          <!-- brain -->
+          <ellipse cx="300" cy="200" rx="138" ry="122"
+                   fill="url(#bBrain)" stroke="rgba(10,61,47,.22)" stroke-width="1.6"/>
+          <g fill="none" stroke="rgba(10,61,47,.16)" stroke-width="1.3" stroke-linecap="round">
+            <path d="M300 82 V318"/>
+            <path d="M215 130 C240 160 240 240 215 270"/>
+            <path d="M385 130 C360 160 360 240 385 270"/>
+            <path d="M255 105 C270 145 270 255 255 295"/>
+            <path d="M345 105 C330 145 330 255 345 295"/>
+          </g>
+
+          <!-- PFC -->
+          <circle cx="392" cy="152" r="46" fill="url(#bPfc)"/>
+          <circle cx="392" cy="152" r="46" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
+          <text x="392" y="157" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#fff">PFC</text>
+
+          <!-- Limbic -->
+          <ellipse cx="262" cy="222" rx="56" ry="42" fill="url(#bLimbic)"/>
+          <ellipse cx="262" cy="222" rx="56" ry="42" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+          <text x="262" y="227" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0a3d2f">LIMBIC</text>
+
+          <!-- spine -->
+          <path d="M300 322 V376" stroke="#0d6b52" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+          <path d="M300 322 V376" stroke="#dff0e8" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- connector -->
+          <path d="M352 182 Q322 200 300 210" fill="none" stroke="#0d6b52" stroke-width="2.2"
+                stroke-dasharray="2 8" stroke-linecap="round"/>
+
+          <!-- callouts -->
+          <g stroke="rgba(10,61,47,.32)" stroke-width="1.2" fill="none">
+            <path d="M438 140 L500 112"/>
+            <path d="M206 240 L128 258"/>
+            <path d="M300 366 L420 384"/>
+          </g>
+          <g fill="#fff" stroke="#0a3d2f" stroke-width="2">
+            <circle cx="438" cy="140" r="4.5"/>
+            <circle cx="206" cy="240" r="4.5"/>
+            <circle cx="300" cy="366" r="4.5"/>
+          </g>
+          <g font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0a3d2f" opacity=".82">
+            <text x="506" y="110" text-anchor="start">PFC</text>
+            <text x="122" y="262" text-anchor="end">LIMBIC</text>
+            <text x="426" y="388" text-anchor="start">SPINE</text>
+          </g>
+        </svg>
+
+        <figcaption>نمودار مفهومی مغز: قشر منطقی پیشانی، سیستم لیمبیک و نخاع</figcaption>
+
+        <ul class="legend">
+          <li><span class="dot pfc"></span><span><strong>قشر منطقی پیشانی:</strong> مسئول تفکر، تصمیم‌گیری، برنامه‌ریزی و کنترل رفتار.</span></li>
+          <li><span class="dot limbic"></span><span><strong>سیستم لیمبیک:</strong> مسئول احساسات، انگیزه‌ها، یادگیری و حافظه.</span></li>
+          <li><span class="dot spine"></span><span><strong>نخاع:</strong> مسیر انتقال پیام‌های عصبی بین مغز و بدن و مرکز بازتاب‌های غیرارادی.</span></li>
+        </ul>
+      </figure>
+    </section>
+
+    <!-- ---------- COMPETENCIES ---------- -->
+    <section class="section reveal" id="competencies" data-section data-title="چهار شایستگی بنیادین">
+      <span class="kicker">شایستگی‌ها</span>
+      <h2>چهار شایستگی بنیادین هوش هیجانی</h2>
+
+      <div class="grid">
+        <div class="card reveal">
+          <span class="idx">۰۱</span>
+          <h3>خودآگاهی</h3>
+          <p>به این معناست که احساسات و عواطف و شرایط خود را درک کنیم.</p>
+          <button class="term-btn" type="button" data-term="خودآگاهی">توضیح تکمیلی</button>
+        </div>
+        <div class="card reveal">
+          <span class="idx">۰۲</span>
+          <h3>خودمدیریتی</h3>
+          <p>بدین معناست که با داشتن خودآگاهی، احساسات خود را در جهتی عالی هدایت کنید.</p>
+          <button class="term-btn" type="button" data-term="خودمدیریتی">توضیح تکمیلی</button>
+        </div>
+        <div class="card reveal">
+          <span class="idx">۰۳</span>
+          <h3>آگاهی اجتماعی</h3>
+          <p>بدین معناست که ما احساسات و شرایط دیگران را درک کنیم.</p>
+          <button class="term-btn" type="button" data-term="آگاهی اجتماعی">توضیح تکمیلی</button>
+        </div>
+        <div class="card reveal">
+          <span class="idx">۰۴</span>
+          <h3>کنترل روابط</h3>
+          <p>بدین معناست که با درک احساسات و عواطف دیگران و آگاهی کامل، ارتباط خوبی داشته باشیم.</p>
+          <button class="term-btn" type="button" data-term="کنترل روابط">توضیح تکمیلی</button>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>شایستگی</th>
+              <th>نوع</th>
+              <th>تعریف در مقاله</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>خودآگاهی</td>
+              <td>فردی</td>
+              <td>به این معناست که احساسات و عواطف و شرایط خود را درک کنیم.</td>
+            </tr>
+            <tr>
+              <td>خودمدیریتی</td>
+              <td>فردی</td>
+              <td>بدین معناست که با داشتن خودآگاهی، احساسات خود را در جهتی عالی هدایت کنید.</td>
+            </tr>
+            <tr>
+              <td>آگاهی اجتماعی</td>
+              <td>اجتماعی</td>
+              <td>بدین معناست که ما احساسات و شرایط دیگران را درک کنیم.</td>
+            </tr>
+            <tr>
+              <td>کنترل روابط</td>
+              <td>اجتماعی</td>
+              <td>بدین معناست که با درک احساسات و عواطف دیگران و آگاهی کامل، ارتباط خوبی داشته باشیم.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- THREE FEATURES ---------- -->
+    <section class="section reveal" id="features" data-section data-title="سه ویژگی بنیادین">
+      <span class="kicker">ویژگی‌های بنیادین</span>
+      <h2>سه ویژگی بنیادین برای داشتن هوش هیجانی بالا</h2>
+
+      <p>
+        حال که به پایه‌های هوش هیجانی استناد کردیم و آن‌ها را تعریف کردیم، حال به ویژگی‌هایی برای داشتن هوش هیجانی عالی استناد می‌کنیم:
+      </p>
+
+      <div class="grid">
+        <div class="card reveal">
+          <span class="idx">۰۱</span>
+          <h3>خودآگاهی</h3>
+          <p>
+            ما نخست باید احساسات و عواطف خود را درک کنیم و آن‌ها را کنترل کنیم تا به مثابه آن شایستگی‌های اجتماعی خود را بالا ببریم. این بدان معناست که ما از احساسات خود به بهترین شکل ممکن آگاه باشیم و آن‌ها را بشناسیم و سپس از آن‌ها به مثابه کنترل عواطف خود استفاده کنیم.
+          </p>
+          <button class="term-btn" type="button" data-term="خودآگاهی">توضیح تکمیلی</button>
+        </div>
+        <div class="card reveal">
+          <span class="idx">۰۲</span>
+          <h3>درک انسان‌ها</h3>
+          <p>
+            ما باید برای داشتن هوش هیجانی بالا نخست با درک عواطف و احساسات دیگران آشنا باشیم. ما باید احساسات دیگران را درک کنیم تا به مثابه آن ارتباط خوبی داشته باشیم با دیگران.
+          </p>
+          <button class="term-btn" type="button" data-term="درک انسان‌ها">توضیح تکمیلی</button>
+        </div>
+        <div class="card reveal">
+          <span class="idx">۰۳</span>
+          <h3>توان حل مسئله</h3>
+          <p>
+            شاید عجیب به نظر برسد که یک ویژگی که برای ضریب هوشی است، در هوش هیجانی چه کارایی دارد. ما برای داشتن خودآگاهی و خودمدیریتی با موضوعات مختلفی مواجه می‌شویم که واجب است قدرت حل مسئله را داشته باشیم. نکتهٔ بعدی و قابل گفتن این است که ما برای استفاده از آگاهی اجتماعی در راستای کنترل روابط باید از قدرت حل مسئلهٔ خود استفاده کنیم.
+          </p>
+          <button class="term-btn" type="button" data-term="توان حل مسئله">توضیح تکمیلی</button>
+        </div>
+      </div>
+
+      <p>
+        خب ما به سه ویژگی برای داشتن هوش هیجانی بالا اشاره کردیم؛ اما گفتنی است که یک سری‌ها سؤال بپرسند که ویژگی‌های دیگری هم وجود دارند. این کاملاً صادق است؛ اما ویژگی‌های دیگر زیر پایه‌های این سه ویژگی هستند و این سه ویژگی، سه ویژگی بنیادین داشتن هوش هیجانی بالاست. اما در مرحلهٔ بعد به طیف‌های شخصیتی استناد می‌کنیم که بالاترین سطح هوش هیجانی را دارند و دلایل آن را بیان خواهیم کرد.
+      </p>
+    </section>
+
+    <!-- ---------- WARNING ---------- -->
+    <section class="section reveal" id="warning" data-section data-title="هشدار مفهومی">
+      <span class="kicker">هشدار مفهومی</span>
+      <h2>سرد بودن ≠ هوش هیجانی بالا</h2>
+      <blockquote>
+        اما دچار اشتباه نشوید؛ فردی که احساسی نیست و مثل یخ است هوش هیجانی بالایی ندارد. اگر شما کنترل احساسات را در راستای سرد بودن بدانید، سخت در اشتباهید.
+      </blockquote>
+    </section>
+
+    <!-- ---------- SPECTRUM ---------- -->
+    <section class="section reveal" id="spectrum" data-section data-title="هوش هیجانی در طیف‌های شخصیتی">
+      <span class="kicker">طیف‌های شخصیتی</span>
+      <h2>هوش هیجانی در طیف‌های شخصیتی</h2>
+
+      <p>
+        و پس از آن به مواردی دیگر در خصوص دیگر طیف‌های شخصیتی استناد خواهیم کرد؛ اما دچار اشتباه نشوید: فردی که احساسی نیست و مثل یخ است هوش هیجانی بالایی ندارد. اگر شما کنترل احساسات را در راستای سرد بودن بدانید، سخت در اشتباهید.
+      </p>
+
+      <figure class="fig-box reveal">
+        <svg class="fig-svg" viewBox="0 0 640 360" role="img" aria-label="تصویر مقاله: مطالعهٔ کتاب طیف‌های شخصیتی">
+          <defs>
+            <linearGradient id="rDesk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d6b52"/>
+              <stop offset="100%" stop-color="#0a3d2f"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="640" height="360" fill="#f6fbf9"/>
+
+          <!-- lamp glow -->
+          <circle cx="470" cy="120" r="112" fill="#e6f2ec" opacity=".85"/>
+          <circle cx="470" cy="120" r="68" fill="#d6e9e0" opacity=".75"/>
+
+          <!-- shelf -->
+          <rect x="34" y="52" width="164" height="150" rx="10"
+                fill="#ffffff" stroke="rgba(10,61,47,.12)"/>
+          <g fill="rgba(10,61,47,.18)">
+            <rect x="48" y="74" width="16" height="108" rx="3"/>
+            <rect x="68" y="84" width="13" height="98" rx="3"/>
+            <rect x="85" y="64" width="18" height="118" rx="3"/>
+            <rect x="107" y="92" width="13" height="90" rx="3"/>
+            <rect x="124" y="76" width="16" height="106" rx="3"/>
+            <rect x="144" y="98" width="13" height="84" rx="3"/>
+            <rect x="161" y="70" width="16" height="112" rx="3"/>
+          </g>
+
+          <!-- desk -->
+          <rect x="0" y="280" width="640" height="80" fill="url(#rDesk)"/>
+          <rect x="0" y="280" width="640" height="6" fill="#9dbfae"/>
+
+          <!-- book -->
+          <g transform="rotate(-6 330 210)">
+            <rect x="230" y="150" width="200" height="120" rx="8" fill="#0a3d2f"/>
+            <rect x="242" y="162" width="176" height="96" rx="4"
+                  fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>
+            <text x="330" y="204" text-anchor="middle"
+                  font-family="Tahoma, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">
+              طیف‌های شخصیتی
+            </text>
+            <text x="330" y="232" text-anchor="middle"
+                  font-family="Tahoma, Arial, sans-serif" font-size="11" fill="#9dbfae">
+              مدثر آسکانی
+            </text>
+          </g>
+          <ellipse cx="330" cy="282" rx="112" ry="9" fill="rgba(10,61,47,.25)"/>
+
+          <!-- cup -->
+          <g>
+            <rect x="500" y="236" width="42" height="44" rx="6"
+                  fill="#ffffff" stroke="rgba(10,61,47,.18)" stroke-width="1.4"/>
+            <path d="M542 248 C558 248 558 268 542 268"
+                  fill="none" stroke="rgba(10,61,47,.18)" stroke-width="3"/>
+            <ellipse cx="521" cy="236" rx="21" ry="6" fill="#0a3d2f" opacity=".16"/>
+          </g>
+
+          <!-- plant -->
+          <g>
+            <rect x="106" y="246" width="34" height="34" rx="5" fill="#c2dcd0"/>
+            <path d="M123 246 C116 224 106 216 96 214 C106 230 112 240 118 246" fill="#9dbfae"/>
+            <path d="M123 246 C130 224 140 216 150 214 C140 230 134 240 128 246" fill="#9dbfae"/>
+          </g>
+        </svg>
+        <figcaption>تصویر مقاله: مطالعهٔ کتاب «طیف‌های شخصیتی»</figcaption>
+      </figure>
+
+      <h3 id="charismatic">رهبر مجذوب</h3>
+      <p>
+        افرادی با طیف شخصیتی رهبر مجذوب بالاترین سطح هوش هیجانی را دارند؛ به این دلیل که وقتی یک فرد احساسات قوی هم دارد و دارای ویژگی رهبریت است، مثل توان حل مسئله، بی‌شک هوش هیجانی بالایی دارد. اما نکتهٔ قابل توجه آن است که رهبر مجذوب در درک دیگران یک مهارت ذاتی دارد. ذاتاً فرد رهبر مجذوب، فردی است که بسیار به درک دیگران اهمیت می‌دهد؛ دلیل این باز هم ویژگی همدلی این طیف است. وقتی نگاه احساسی رهبر مجذوب دستگاه لیمبیک را تحریک می‌کند و هم‌زمان نگاه عمیق واقع‌بینی این طیف با قشر پیشانی یکی می‌شود، هوش هیجانی رهبر مجذوب در بهترین و قوی‌ترین شکل ممکن خود قرار دارد.
+      </p>
+      <p>
+        نکتهٔ اساسی این است که فردی که رهبر مجذوب است، اگر احساساتش تداخل در منطقش ایجاد کنند، احتمال اینکه دچار تردید شدید و نشخوار فکری اتفاق افتد زیاد است؛ اما با بالاتر بردن رهبریت از این اتفاق پیشگیری کنید.
+      </p>
+
+      <ol class="ranking reveal" aria-label="رتبه‌بندی کیفی طیف‌های شخصیتی بر اساس متن مقاله">
+        <li class="rank top">
+          <span class="rank-num">۱</span>
+          <span>
+            <strong>رهبر مجذوب</strong>
+            <span>بالاترین سطح هوش هیجانی در متن مقاله</span>
+          </span>
+          <span class="rank-badge">رتبهٔ اول</span>
+        </li>
+        <li class="rank">
+          <span class="rank-num">۲</span>
+          <span>
+            <strong>رهبر جذاب</strong>
+            <span>در ردهٔ دوم رتبهٔ داشتن هوش هیجانی</span>
+          </span>
+          <span class="rank-badge">رتبهٔ دوم</span>
+        </li>
+      </ol>
+      <p class="note">رتبه‌بندی بالا کیفی و برگرفته از متن مقاله است؛ مقاله امتیاز عددی یا دادهٔ آماری ارائه نمی‌کند.</p>
+
+      <h3 id="leader-vs-follower">رهبر جذاب یا مجذوب پیرو؟</h3>
+      <p>
+        اما سؤال بعدی این است که در قدم بعد از رهبر مجذوب، ما به طیف احساسی پیرو مجذوب استناد کنیم که دارای ویژگی‌هایی همچون همدلی است و احساسی بودن؛ اما اشتباه نکنید، صرفاً احساسی بودن و همدلی باعث داشتن هوش هیجانی بالا نمی‌شود؛ بلکه قشر منطقی و درک دیگران از ویژگی‌های یک طیف رهبر است.
+      </p>
+      <p>
+        پس این‌طور ما استناد کنیم: رهبر جذاب به دلیل داشتن هر سه ویژگی که زیرا ویژگی‌ها هر سه در رهبر جذاب وجود دارند، در ردهٔ دوم رتبهٔ داشتن هوش هیجانی قرار می‌گیرد. و نکتهٔ اساسی این است که پیرو مجذوب نمی‌تواند به دلیل پیرو بودن، احساسات دیگران را برای داشتن بازخوردی عمیق ایجاد کند؛ زیرا توان حل مسئلهٔ این موضوع را ندارد. خیلی از روان‌شناسان بزرگی که خیلی به‌صورت جدی روی رویکرد رفتاری و ایجاد روابطی عمیق تخصص دارند، افرادی با طیف شخصیتی رهبر جذاب هستند.
+      </p>
+
+      <h3 id="followers">پیرو مجذوب یا پیرو جذاب؟</h3>
+
+      <details class="long" open>
+        <summary>مقایسهٔ تحلیلی پیرو مجذوب و پیرو جذاب</summary>
+        <div class="details-body">
+          <p>
+            پرسش بعدی شاید این باشد که بین دو طیف دیگر یعنی پیرو مجذوب و پیرو جذاب، کدام یک هوش هیجانی بالاتری دارد؟ خب نکتهٔ اساسی اینجا بر این است که در اینجا که توان حل مسئله و تقریباً درک دیگران و خودآگاهی حذف می‌شود، ما باید دیدگاهی جدیدی را در نظر بگیریم و آن این است که توان درک دیگران… من این‌طور بگویم که برای توان درک دیگران تقریباً شما باید فردی احساسی باشید. فرد پیرو جذاب که همیشه نگاه‌ها به سمتش است، نیازی ندارد که دیگران را درک کند؛ اما این بدان معنا نیست که کلاً دیگران را درک نکنند؛ بلکه بدین معناست که پیرو جذاب بسیار اولویت‌محور عمل می‌کند. از لحاظ منطقی، درک احساسات دیگران وقت‌گیر و انرژی‌گیر است و پیرو جذاب دلیلی نمی‌بیند که با داشتن ویژگی اولویت‌محوری، همچنین کاری را انجام دهد که این خود جای صحبت دارد که چگونه پیرو مجذوب همچنین عملکردی را خواهد داشت.
+          </p>
+          <p>
+            پیرو مجذوب به دلیل داشتن جنبهٔ مجذوب احساسی خود، توانایی آن را دارند که بدون داشتن اولویت خود، می‌توانند دیگران را درک کنند؛ اما باز هم این جای گفتن دارد که در اینجا استثناهای خود را دارد. اما طبق نتیجه‌گیری کلی در برقراری ارتباط بین دو قشر لیمبیک و قشر منطقی پیشانی، بین پیرو جذاب و پیرو مجذوب، طیفی قوی‌تر است که خیلی بیشتر با رهبر مجذوب نشست و برخاست داشته و طبق آموزه‌های آن بوده.
+          </p>
+
+          <div class="grid">
+            <div class="card">
+              <h4>پیرو مجذوب</h4>
+              <p>
+                دارای ویژگی‌هایی همچون همدلی و احساسی بودن است؛ اما صرفاً احساسی بودن و همدلی باعث هوش هیجانی بالا نمی‌شود. به دلیل پیرو بودن، نمی‌تواند احساسات دیگران را برای داشتن بازخوردی عمیق ایجاد کند؛ زیرا توان حل مسئلهٔ این موضوع را ندارد. بااین‌حال، به دلیل جنبهٔ مجذوب احساسی خود، بدون اولویت‌محوری می‌تواند دیگران را درک کند؛ با استثناهایی.
+              </p>
+            </div>
+            <div class="card">
+              <h4>پیرو جذاب</h4>
+              <p>
+                همیشه نگاه‌ها به سمتش است و نیازی ندارد که دیگران را درک کند؛ اما این به معنای درک نکردن کامل دیگران نیست. پیرو جذاب بسیار اولویت‌محور عمل می‌کند؛ از لحاظ منطقی درک احساسات دیگران وقت‌گیر و انرژی‌گیر است و او دلیلی برای انجام آن نمی‌بیند. بااین‌حال، در نتیجه‌گیری کلی مقاله، طیفی قوی‌تر است که بیشتر با رهبر مجذوب نشست‌وبرخاست داشته و طبق آموزه‌های آن بوده است.
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ---------- CONCLUSION ---------- -->
+    <section class="section reveal" id="conclusion" data-section data-title="جمع‌بندی کلی">
+      <span class="kicker">جمع‌بندی</span>
+      <h2>جمع‌بندی کلی</h2>
+
+      <p>
+        من با مطالعات خود در خصوص هوش هیجانی و کتاب آقای تراویس برادبری، اول هوش هیجانی را مورد بررسی قرار دادم؛ بعدش ویژگی‌هایی برای داشتن هوش هیجانی بالا را مورد بررسی قرار دادم و ذکر کردم؛ و در آخر طیف‌های شخصیتی را در مقابل هوش هیجانی قرار دادم. این مقاله را نوشتم برای دوستداران فلسفهٔ روابط و روان‌شناسی تا منبعی جامع باشد برای یادگیری این علم و فلسفهٔ کاربردی در زندگی. تلاش ما بر این است که این دیدگاه ما برای تمام جهان روان‌شناسی شناخته‌شده باشد.
+      </p>
+
+      <blockquote>
+        نویسنده: مدثر آسکانی با آموزه‌های درخشان استاد یاسر بامری
+      </blockquote>
+    </section>
+
+    <!-- ---------- SOURCES ---------- -->
+    <section class="section reveal" id="sources" data-section data-title="منابع و مراجع">
+      <span class="kicker">منابع</span>
+      <h2>منابع و مراجع</h2>
+
+      <ul class="sources">
+        <li><strong>کتاب هوش هیجانی، تراویس برادبری</strong> (در متن مقاله با نام‌های «توماس برادبری» و «تراویس برادبری» از آن یاد شده است).</li>
+        <li><strong>مقالهٔ «هوش هیجانی در طیف‌های شخصیتی»</strong>، نویسنده: مدثر آسکانی، با آموزه‌های استاد یاسر بامری.</li>
+      </ul>
+
+      <p class="note">
+        یادداشت: مقاله دادهٔ آماری یا فرمول کمّی ارائه نمی‌کند؛ نمودارها و رابطهٔ نمایش‌داده‌شده کیفی و مفهومی هستند. نام‌ها و عبارات مطابق متن اصلی حفظ شده‌اند و تنها اصلاحات نگارشی/فاصله‌گذاری حداقلی برای خوانایی اعمال شده است.
+      </p>
+    </section>
+
+    <!-- ---------- IDENTITY ---------- -->
+    <section class="section reveal" id="identity" data-section data-title="Developer & Project Identity">
+      <div class="identity">
+        <div class="identity-mark" aria-hidden="true">MA</div>
+        <h2>Developer &amp; Project Identity</h2>
+        <p><strong>Designed &amp; Developed by Modasser Askani</strong></p>
+        <p>
+          این پروژه، یک بازنمایی دیجیتال علمی از مقالهٔ «هوش هیجانی در طیف‌های شخصیتی» است؛ با هویت بصری سبز زمردی، سبز جنگلی عمیق، سبز مریم‌گلی و سفید.
+        </p>
+        <p>
+          محتوای علمی مقاله با حفظ کامل، بدون حذف داده یا نتیجه‌گیری، در ساختاری تعاملی و خوانا ارائه شده است.
+        </p>
+        <div class="identity-sign">
+          <span>Digital Scientific Project</span>
+          <span aria-hidden="true">•</span>
+          <strong>Modasser Askani</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <p>
+    <strong>هوش هیجانی در طیف‌های شخصیتی</strong> — نویسنده: مدثر آسکانی — با آموزه‌های استاد یاسر بامری
+  </p>
+  <p>Designed &amp; Developed by <strong>Modasser Askani</strong></p>
+</footer>
+
+<!-- ============================ FLOATING ============================ -->
+<button class="fab fab-top" id="backToTop" type="button" hidden aria-label="بازگشت به بالای صفحه">↑</button>
+<button class="fab fab-exit" id="focusExit" type="button" hidden aria-label="خروج از حالت تمرکز">خروج از تمرکز</button>
+
+<!-- ============================ SEARCH MODAL ============================ -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="searchTitle">جستجو در مقاله</h2>
+      <button class="modal-close" id="searchClose" type="button" aria-label="بستن جستجو">×</button>
+    </div>
+    <label class="sr-only" for="searchInput">عبارت جستجو</label>
+    <input id="searchInput" type="search" placeholder="مثلاً: رهبر مجذوب، لیمبیک، خودآگاهی..." autocomplete="off">
+    <div id="searchResults" class="search-results" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- ============================ INFO MODAL ============================ -->
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="infoTitle">توضیح تکمیلی</h2>
+      <button class="modal-close" id="infoClose" type="button" aria-label="بستن توضیح">×</button>
+    </div>
+    <div id="infoBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  var progressBar = $('#progressBar');
+  var backToTop = $('#backToTop');
+  var toastEl = $('#toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------- Scroll progress / active TOC / back-to-top ---------- */
+  var sections = $$('main section[data-section]');
+  var tocLinks = $$('.toc nav a[href^="#"]');
+  var ticking = false;
+
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+  }
+
+  function updateActiveTOC() {
+    if (!sections.length) return;
+    var active = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 140) active = sections[i];
+    }
+    tocLinks.forEach(function (link) {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + active.id);
+    });
+  }
+
+  function updateBackToTop() {
+    if (backToTop) backToTop.hidden = window.scrollY < 600;
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      updateProgress();
+      updateActiveTOC();
+      updateBackToTop();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateProgress();
+  updateActiveTOC();
+  updateBackToTop();
+
+  if (backToTop) {
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Font size ---------- */
+  var sizes = [14, 15, 16, 17, 18, 19, 20, 21, 22];
+  var fontIndex = parseInt(localStorage.getItem('ei-font-size'), 10);
+  if (!isFinite(fontIndex) || fontIndex < 0 || fontIndex >= sizes.length) fontIndex = 2;
+
+  function applyFont(announce) {
+    root.style.fontSize = sizes[fontIndex] + 'px';
+    try { localStorage.setItem('ei-font-size', String(fontIndex)); } catch (e) {}
+    if (announce) toast('اندازهٔ فونت: ' + sizes[fontIndex] + 'px');
+  }
+  applyFont(false);
+
+  var fontMinus = $('#fontMinus');
+  var fontPlus = $('#fontPlus');
+  if (fontMinus) fontMinus.addEventListener('click', function () {
+    fontIndex = Math.max(0, fontIndex - 1);
+    applyFont(true);
+  });
+  if (fontPlus) fontPlus.addEventListener('click', function () {
+    fontIndex = Math.min(sizes.length - 1, fontIndex + 1);
+    applyFont(true);
+  });
+
+  /* ---------- TOC drawer ---------- */
+  var toc = $('#toc');
+  var tocOverlay = $('#tocOverlay');
+  var tocToggle = $('#tocToggle');
+  var tocClose = $('#tocClose');
+  var heroTocBtn = $('#heroTocBtn');
+
+  function isMobile() { return window.matchMedia('(max-width: 1023px)').matches; }
+
+  function openToc() {
+    if (!toc) return;
+    toc.classList.add('open');
+    if (tocOverlay) tocOverlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeToc() {
+    if (!toc) return;
+    toc.classList.remove('open');
+    if (tocOverlay) tocOverlay.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  if (tocToggle) {
+    tocToggle.addEventListener('click', function () {
+      if (isMobile()) {
+        if (toc.classList.contains('open')) closeToc(); else openToc();
+      } else {
+        /* desktop: scroll to TOC */
+        toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+  if (heroTocBtn) {
+    heroTocBtn.addEventListener('click', function () {
+      if (isMobile()) openToc();
+      else toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  if (tocClose) tocClose.addEventListener('click', closeToc);
+  if (tocOverlay) tocOverlay.addEventListener('click', closeToc);
+
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (isMobile()) closeToc();
+    });
+  });
+
+  /* ---------- Toggle long details ---------- */
+  var toggleDetailsBtn = $('#toggleDetails');
+  var detailsList = $$('details.long');
+  if (toggleDetailsBtn) {
+    toggleDetailsBtn.addEventListener('click', function () {
+      if (!detailsList.length) return;
+      var allOpen = detailsList.every(function (d) { return d.open; });
+      detailsList.forEach(function (d) { d.open = !allOpen; });
+      toggleDetailsBtn.textContent = allOpen ? 'باز کردن بخش‌های طولانی' : 'بستن بخش‌های طولانی';
+      toast(allOpen ? 'بخش‌های طولانی بسته شد' : 'بخش‌های طولانی باز شد');
+    });
+  }
+
+  /* ---------- Focus mode ---------- */
+  var focusToggle = $('#focusToggle');
+  var focusExit = $('#focusExit');
+
+  function setFocusMode(on) {
+    document.body.classList.toggle('focus-mode', on);
+    if (focusToggle) focusToggle.setAttribute('aria-pressed', String(on));
+    if (focusExit) focusExit.hidden = !on;
+    closeToc();
+    toast(on ? 'حالت مطالعهٔ متمرکز فعال شد' : 'حالت مطالعهٔ متمرکز غیرفعال شد');
+  }
+
+  if (focusToggle) focusToggle.addEventListener('click', function () {
+    setFocusMode(!document.body.classList.contains('focus-mode'));
+  });
+  if (focusExit) focusExit.addEventListener('click', function () { setFocusMode(false); });
+
+  /* ---------- Print ---------- */
+  var printBtn = $('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+  window.addEventListener('beforeprint', function () {
+    $$('details').forEach(function (d) { d.open = true; });
+  });
+
+  /* ---------- Search ---------- */
+  var searchModal = $('#searchModal');
+  var searchOpen = $('#searchOpen');
+  var searchClose = $('#searchClose');
+  var searchInput = $('#searchInput');
+  var searchResults = $('#searchResults');
+  var lastFocus = null;
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function openSearch() {
+    lastFocus = document.activeElement;
+    if (!searchModal) return;
+    searchModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeToc();
+    setTimeout(function () {
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.select();
+        renderSearch(searchInput.value);
+      }
+    }, 30);
+  }
+
+  function closeSearch() {
+    if (!searchModal) return;
+    searchModal.classList.remove('open');
+    if (!infoModal.classList.contains('open')) document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  function renderSearch(query) {
+    if (!searchResults) return;
+    var q = String(query || '').trim().toLowerCase();
+    if (q.length < 2) {
+      searchResults.innerHTML = '<div class="search-empty">برای جستجو حداقل دو حرف وارد کنید.</div>';
+      return;
+    }
+
+    var matches = [];
+    sections.forEach(function (section) {
+      var text = (section.textContent || '').replace(/\s+/g, ' ').trim();
+      var idx = text.toLowerCase().indexOf(q);
+      if (idx !== -1) {
+        var title = section.dataset.title || section.id;
+        var start = Math.max(0, idx - 70);
+        var end = Math.min(text.length, idx + q.length + 120);
+        var snippet = text.slice(start, end);
+        if (start > 0) snippet = '…' + snippet;
+        if (end < text.length) snippet = snippet + '…';
+        matches.push({ id: section.id, title: title, snippet: snippet });
+      }
+    });
+
+    if (!matches.length) {
+      searchResults.innerHTML = '<div class="search-empty">نتیجه‌ای یافت نشد. عبارت دیگری را امتحان کنید.</div>';
+      return;
+    }
+
+    searchResults.innerHTML = matches.slice(0, 8).map(function (item) {
+      return '<button class="search-result" type="button" data-target="' + escapeHtml(item.id) + '">' +
+             '<strong>' + escapeHtml(item.title) + '</strong>' +
+             '<span>' + escapeHtml(item.snippet) + '</span>' +
+             '</button>';
+    }).join('');
+  }
+
+  if (searchOpen) searchOpen.addEventListener('click', openSearch);
+  if (searchClose) searchClose.addEventListener('click', closeSearch);
+  if (searchInput) {
+    searchInput.addEventListener('input', function () { renderSearch(searchInput.value); });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var first = searchResults ? searchResults.querySelector('.search-result') : null;
+        if (first) first.click();
+      }
+    });
+  }
+  if (searchResults) {
+    searchResults.addEventListener('click', function (e) {
+      var btn = e.target.closest('.search-result');
+      if (!btn) return;
+      var target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      target.querySelectorAll('details').forEach(function (d) { d.open = true; });
+      closeSearch();
+      setTimeout(function () {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.add('flash');
+        setTimeout(function () { target.classList.remove('flash'); }, 1500);
+      }, 80);
+    });
+  }
+  if (searchModal) {
+    searchModal.addEventListener('click', function (e) {
+      if (e.target === searchModal) closeSearch();
+    });
+  }
+
+  /* ---------- Info modal / glossary ---------- */
+  var infoModal = $('#infoModal');
+  var infoTitle = $('#infoTitle');
+  var infoBody = $('#infoBody');
+  var infoClose = $('#infoClose');
+
+  var glossary = {
+    'خودآگاهی': {
+      title: 'خودآگاهی',
+      body: '<p><strong>تعریف در مقاله:</strong> به این معناست که احساسات و عواطف و شرایط خود را درک کنیم.</p>' +
+            '<p>در بخش سه ویژگی بنیادین نیز آمده است: «ما نخست باید احساسات و عواطف خود را درک کنیم و آن‌ها را کنترل کنیم تا به مثابه آن شایستگی‌های اجتماعی خود را بالا ببریم؛ این بدان معناست که ما از احساسات خود به بهترین شکل ممکن آگاه باشیم و آن‌ها را بشناسیم و سپس از آن‌ها به مثابه کنترل عواطف خود استفاده کنیم.»</p>'
+    },
+    'خودمدیریتی': {
+      title: 'خودمدیریتی',
+      body: '<p><strong>تعریف در مقاله:</strong> بدین معناست که با داشتن خودآگاهی، احساسات خود را در جهتی عالی هدایت کنید.</p>' +
+            '<p>این مفهوم در کنار خودآگاهی، یکی از دو شایستگی فردی هوش هیجانی معرفی شده است.</p>'
+    },
+    'آگاهی اجتماعی': {
+      title: 'آگاهی اجتماعی',
+      body: '<p><strong>تعریف در مقاله:</strong> بدین معناست که ما احساسات و شرایط دیگران را درک کنیم.</p>' +
+            '<p>این مفهوم یکی از دو شایستگی اجتماعی هوش هیجانی است.</p>'
+    },
+    'کنترل روابط': {
+      title: 'کنترل روابط',
+      body: '<p><strong>تعریف در مقاله:</strong> بدین معناست که با درک احساسات و عواطف دیگران و آگاهی کامل، ارتباط خوبی داشته باشیم.</p>' +
+            '<p>در متن اصلی مقاله از عبارت «کنترل ارتباطات» نیز استفاده شده است.</p>'
+    },
+    'درک انسان‌ها': {
+      title: 'درک انسان‌ها',
+      body: '<p>در مقاله آمده است: «ما باید برای داشتن هوش هیجانی بالا نخست با درک عواطف و احساسات دیگران آشنا باشیم. ما باید احساسات دیگران را درک کنیم تا به مثابه آن ارتباط خوبی داشته باشیم با دیگران.»</p>'
+    },
+    'توان حل مسئله': {
+      title: 'توان حل مسئله',
+      body: '<p>در مقاله آمده است: «شاید عجیب به نظر برسد که یک ویژگی که برای ضریب هوشی است، در هوش هیجانی چه کارایی دارد. ما برای داشتن خودآگاهی و خودمدیریتی با موضوعات مختلفی مواجه می‌شویم که واجب است قدرت حل مسئله را داشته باشیم. نکتهٔ بعدی و قابل گفتن این است که ما برای استفاده از آگاهی اجتماعی در راستای کنترل روابط باید از قدرت حل مسئلهٔ خود استفاده کنیم.»</p>'
+    }
+  };
+
+  function openInfo(term) {
+    var item = glossary[term];
+    if (!item || !infoModal) return;
+    lastFocus = document.activeElement;
+    infoTitle.textContent = item.title;
+    infoBody.innerHTML = item.body;
+    infoModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeToc();
+    setTimeout(function () { if (infoClose) infoClose.focus(); }, 30);
+  }
+
+  function closeInfo() {
+    if (!infoModal) return;
+    infoModal.classList.remove('open');
+    if (!searchModal.classList.contains('open')) document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  $$('.term-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { openInfo(btn.dataset.term); });
+  });
+  if (infoClose) infoClose.addEventListener('click', closeInfo);
+  if (infoModal) {
+    infoModal.addEventListener('click', function (e) {
+      if (e.target === infoModal) closeInfo();
+    });
+  }
+
+  /* ---------- Copy ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
+    }
+    return new Promise(function (resolve) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      resolve(ok);
+    });
+  }
+
+  $$('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.querySelector(btn.dataset.copyTarget);
+      if (!target) return;
+      var text = (target.textContent || '').replace(/\s+/g, ' ').trim();
+      copyText(text).then(function (ok) {
+        toast(ok ? 'رابطهٔ مفهومی کپی شد' : 'کپی انجام نشد؛ متن را دستی انتخاب کنید');
+      });
+    });
+  });
+
+  /* ---------- Keyboard ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (searchModal && searchModal.classList.contains('open')) closeSearch();
+      else if (infoModal && infoModal.classList.contains('open')) closeInfo();
+      else if (document.body.classList.contains('focus-mode')) setFocusMode(false);
+      else closeToc();
+    }
+  });
+
+  /* ---------- Resize cleanup ---------- */
+  window.addEventListener('resize', function () {
+    if (!isMobile()) closeToc();
+  });
+})();
+</script>
+</body>
+</html>
